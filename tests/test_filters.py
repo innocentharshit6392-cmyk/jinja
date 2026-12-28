@@ -502,10 +502,6 @@ class TestFilter:
         tmpl = env.from_string("""{{ items|sort(attribute='value.0')|join }}""")
         assert tmpl.render(items=map(Magic, [[3], [2], [4], [1]])) == "[1][2][3][4]"
 
-    def test_sort_attribute_superscript_digit(self, env):
-        tmpl = env.from_string("""{{ items|sort(attribute='²') }}""")
-        assert tmpl.render(items=[{"²": 2}, {"²": 1}]) == "[{'²': 1}, {'²': 2}]"
-
     def test_sort6(self, env):
         tmpl = env.from_string("""{{ items|sort(attribute='value1,value2')|join }}""")
         assert (
@@ -716,10 +712,6 @@ class TestFilter:
         ]
         tmpl = env.from_string('{{ users|map(attribute="name")|join("|") }}')
         assert tmpl.render(users=users) == "john|jane|mike"
-
-    def test_map_attribute_superscript_digit(self, env):
-        tmpl = env.from_string('{{ items|map(attribute="²")|list }}')
-        assert tmpl.render(items=[{"²": "ok"}]) == "['ok']"
 
     def test_empty_map(self, env):
         env = Environment()

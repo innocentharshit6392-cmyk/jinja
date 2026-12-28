@@ -13,9 +13,6 @@ Unreleased
 -   Use modern packaging metadata with ``pyproject.toml`` instead of ``setup.cfg``.
     :pr:`1793`
 -   Use ``flit_core`` instead of ``setuptools`` as build backend.
--   Attribute lookup in filters such as ``map``, ``sort``, and ``groupby``
-    treats keys containing Unicode superscript digits, such as ``²``, as
-    strings instead of raising ``ValueError``. :issue:`2298`
 
 
 Version 3.1.6
